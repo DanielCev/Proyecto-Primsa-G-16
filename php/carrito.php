@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
 
     if ($accion === 'quitar') {
+        
         // Se quita solo el curso indicado
         
         unset($_SESSION['carrito'][$_POST['curso'] ?? '']);
