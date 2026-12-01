@@ -7,17 +7,20 @@ function formatFechaEs($fechaStr) {
     if (empty($fechaStr)) {
         return 'Por definir';
     }
+    
     $meses = [
         1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
         5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
         9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre'
     ];
+    
     $ts = strtotime($fechaStr);
     if ($ts === false) {
         return 'Por definir';
     }
     return (int) date('j', $ts) . ' de ' . $meses[(int) date('n', $ts)] . ' de ' . date('Y', $ts);
 }
+
 
 // Devuelve true si la fecha de fin ya pasó (curso finalizado)
 function cursoFinalizado($fechaFin) {
@@ -58,6 +61,7 @@ function colorParaCurso($nombreOCategoria) {
         return $fijos[$clave];
     }
 
+    
     // Para cualquier curso nuevo: color determinista tomado de una paleta
     $paleta = ['#845ef7', '#ff6b6b', '#22b8cf', '#f76707', '#20c997', '#e64980', '#748ffc'];
     $indice = abs(crc32($clave)) % count($paleta);
@@ -110,6 +114,7 @@ function paginasFijasCursos() {
     ];
 }
 
+
 // URL de la página de un curso. $rutaBase: '' desde la raíz, '../' desde vistas/ o php/
 function urlPaginaCurso($categoria, $rutaBase = '') {
     $fijas = paginasFijasCursos();
@@ -130,6 +135,7 @@ function cursosActivosCatalogo(PDO $db) {
     $stmt = $db->query("SELECT * FROM cursos_catalogo WHERE activo = 1 ORDER BY id ASC");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
 
 // ============================================================
 // Costo y duración de los cursos
@@ -161,6 +167,7 @@ function cuotasDelCurso($inicio, $fin) {
     }
     return max(MESES_MINIMOS, (int) round((strtotime($fin) - strtotime($inicio)) / 86400 / 30.4));
 }
+
 
 // ============================================================
 // Carrito de compras (cursos por inscribir y pagar)
