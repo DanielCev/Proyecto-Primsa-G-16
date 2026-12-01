@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'elimi
 if (($_GET['status'] ?? '') === 'ok') { $mensaje = $_GET['msg'] ?? 'Operación exitosa.'; }
 if (($_GET['status'] ?? '') === 'error') { $mensaje = $_GET['msg'] ?? 'Ocurrió un error.'; $tipoAlerta = 'danger'; }
 
-// Filtro por estado (opcional)
+// Filtro por estado 
 $filtro = $_GET['estado'] ?? '';
 $filtro = in_array($filtro, ['pagado', 'pendiente'], true) ? $filtro : null;
 
