@@ -11,6 +11,7 @@ if (!isset($_SESSION['usuario_id'])) {
     exit();
 }
 
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accion = $_POST['accion'] ?? '';
     
@@ -24,6 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header("Location: ../vistas/carrito.php?status=quitado");
         exit();
     }
+    
+    
     if ($accion === 'vaciar') {
         unset($_SESSION['carrito']);
         
@@ -31,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 }
+
 
 header("Location: ../vistas/carrito.php");
 exit();
