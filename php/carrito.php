@@ -4,6 +4,7 @@
 
 session_start();
 
+
 if (!isset($_SESSION['usuario_id'])) {
     header("Location: ../login.php");
     exit();
@@ -11,9 +12,11 @@ if (!isset($_SESSION['usuario_id'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accion = $_POST['accion'] ?? '';
+    
 
     if ($accion === 'quitar') {
         // Se quita solo el curso indicado
+        
         unset($_SESSION['carrito'][$_POST['curso'] ?? '']);
         header("Location: ../vistas/carrito.php?status=quitado");
         exit();
