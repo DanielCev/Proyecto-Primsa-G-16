@@ -6,7 +6,7 @@
 define('DB_HOST', 'fdb1029.awardspace.net');
 define('DB_NAME', '4771909_prisma');
 define('DB_USER', '4771909_prisma');
-define('DB_PASS', 'daniel2005'); // la misma que tenías en conexion.php
+define('DB_PASS', 'daniel2005'); 
 
 // Token del endpoint. Si pones el mismo de antes, tus URLs actuales de Power BI siguen funcionando.
 define('API_TOKEN', 'f1642c048deb2bcf9538ec1b08e7314f');
