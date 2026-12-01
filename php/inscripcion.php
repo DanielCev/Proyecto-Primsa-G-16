@@ -6,6 +6,7 @@
 //  3) Que haya cupo (max 25 estudiantes por curso (1 solo profesor)); si el/los
 //     profesores de ese curso ya estan llenos, se informa al usuario
 
+
 session_start();
 require_once 'conexion.php';
 require_once 'helpers.php';
@@ -28,6 +29,7 @@ $slotHorario = [
     'intensivo'  => 'sabados_intensivo',   // Sabados (Panaderia)
     'sabados'    => 'sabados_intensivo',   // Sabados (Farmacia)
 ];
+
 
 $etiquetaHorario = [
     'matutino'   => 'Matutino (09:00 - 12:00)',
@@ -55,6 +57,7 @@ if (!in_array($curso, $cursosValidos, true) || $horario === '' || $especialidad 
     exit();
 }
 
+
 try {
     // 1) Evitar que el mismo usuario se inscriba dos veces en el mismo curso
     $check = $conexion->prepare("SELECT id FROM inscripciones WHERE usuario_id = :id AND curso = :curso");
@@ -71,6 +74,7 @@ try {
         exit();
     }
 
+    
     // 2) Verificar que el horario elegido no choque con otro curso ya inscrito
     $slotNuevo = $slotHorario[$horario] ?? $horario;
 
@@ -86,6 +90,7 @@ try {
             exit();
         }
     }
+    
 
     // 2.b) Tampoco puede chocar con otro curso que ya esta en el carrito
     foreach (($_SESSION['carrito'] ?? []) as $enCarrito) {
@@ -95,6 +100,7 @@ try {
             exit();
         }
     }
+    
 
     // 3) Buscar un profesor de ese curso que aun tenga cupo disponible (max 25 por profesor)
     $stmtProf = $conexion->prepare("SELECT id, cupo_maximo FROM profesores WHERE curso = :curso ORDER BY id ASC");
