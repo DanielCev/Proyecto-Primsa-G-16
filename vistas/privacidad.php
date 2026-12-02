@@ -1,6 +1,7 @@
 <?php
 // vistas/privacidad.php
 // Politica de privacidad (LOPDP). Pagina publica: se puede leer sin iniciar sesion.
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
