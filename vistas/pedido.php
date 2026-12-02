@@ -2,6 +2,7 @@
 // vistas/pedido.php
 // Confirmacion del pedido: muestra los cursos inscritos y la 1.a cuota pagada.
 
+
 session_start();
 require_once '../php/conexion.php';
 require_once '../php/helpers.php';
